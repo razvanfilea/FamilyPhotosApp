@@ -112,6 +112,7 @@
     <!-- Photo Detail -->
     <string name="photo_detail_title_location">Locație</string>
     <string name="photo_detail_open_maps">Deschide în Maps</string>
+    <string name="photo_detail_open_maps_coordinates">%1$.4f, %2$.4f ・ Deschide în Maps</string>
     <string name="photo_detail_title_details">Detalii</string>
     <string name="photo_detail_no_folder">Niciun folder</string>
     <string name="photo_detail_visibility">Vizibilitate</string>

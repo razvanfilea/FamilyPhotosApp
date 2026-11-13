@@ -172,7 +172,7 @@ fun NetworkPhotoInfoDialogContent(
 
         Spacer(Modifier.height(8.dp))
 
-        LocationInfoCard(exif)
+        LocationInfoCard(exif, photo)
 
         Text(
             text = stringResource(R.string.photo_detail_title_details),
@@ -257,13 +257,13 @@ fun NetworkPhotoInfoDialogContent(
 }
 
 @Composable
-private fun LocationInfoCard(exifData: ExifData) {
-    val (latitude, longitude) = remember(exifData) {
+private fun LocationInfoCard(exifData: ExifData, photo: NetworkPhoto) {
+    val (latitude, longitude) = remember(exifData, photo.lat, photo.lon) {
         val latRef = if (exifData[TAG_GPS_LATITUDE_REF] == "S") -1.0 else 1.0
         val longRef = if (exifData[TAG_GPS_LONGITUDE_REF] == "W") -1.0 else 1.0
         Pair(
-            exifData[TAG_GPS_LATITUDE]?.let(::parseGpsStringToDouble)?.let { it * latRef },
-            exifData[TAG_GPS_LONGITUDE]?.let(::parseGpsStringToDouble)?.let { it * longRef },
+            exifData[TAG_GPS_LATITUDE]?.let(::parseGpsStringToDouble)?.let { it * latRef } ?: photo.lat,
+            exifData[TAG_GPS_LONGITUDE]?.let(::parseGpsStringToDouble)?.let { it * longRef } ?: photo.lon,
         )
     }
     if (longitude == null || latitude == null) {
@@ -296,20 +296,24 @@ private fun LocationInfoCard(exifData: ExifData) {
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             supportingContent = {
                 Text(
-                    text = stringResource(R.string.photo_detail_open_maps),
+                    text = if (photo.place != null) {
+                        stringResource(R.string.photo_detail_open_maps_coordinates, latitude, longitude)
+                    } else {
+                        stringResource(R.string.photo_detail_open_maps)
+                    },
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                 )
             },
             leadingContent = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_visibility),
+                    painter = painterResource(R.drawable.ic_location_on),
                     contentDescription = null
                 )
             }
         ) {
             Text(
-                text = "%.4f, %.4f".format(latitude, longitude),
+                text = photo.place ?: "%.4f, %.4f".format(latitude, longitude),
                 style = MaterialTheme.typography.bodyLarge
             )
         }

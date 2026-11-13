@@ -113,6 +113,7 @@
     <!-- Photo Detail -->
     <string name="photo_detail_title_location">Location</string>
     <string name="photo_detail_open_maps">Open in Maps</string>
+    <string name="photo_detail_open_maps_coordinates">%1$.4f, %2$.4f ・ Open in Maps</string>
     <string name="photo_detail_title_details">Details</string>
     <string name="photo_detail_no_folder">No folder</string>
     <string name="photo_detail_visibility">Visibility</string>
