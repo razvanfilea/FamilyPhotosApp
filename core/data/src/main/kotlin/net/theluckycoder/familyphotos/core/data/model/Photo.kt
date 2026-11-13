@@ -69,6 +69,10 @@ data class NetworkPhoto(
     val folderId: Long? = null,
     val trashedOn: Long? = null,
     val thumbHash: ThumbHashBytes? = null,
+    val lat: Double? = null,
+    val lon: Double? = null,
+    val place: String? = null,
+    val placeFolded: String? = null,
 ) : Photo()
 
 @Immutable

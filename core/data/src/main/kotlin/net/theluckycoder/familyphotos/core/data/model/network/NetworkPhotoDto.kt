@@ -4,6 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.theluckycoder.familyphotos.core.data.model.NetworkPhoto
 import net.theluckycoder.familyphotos.core.data.model.ThumbHashBytes
+import net.theluckycoder.familyphotos.core.data.utils.foldForSearch
 
 @Serializable
 internal data class NetworkPhotoDto(
@@ -23,6 +24,15 @@ internal data class NetworkPhotoDto(
     val trashedOn: Long? = null,
     @SerialName("thumb_hash")
     val thumbHash: String? = null,
+    @SerialName("lat")
+    val lat: Double? = null,
+    @SerialName("lon")
+    val lon: Double? = null,
+    @SerialName("place")
+    val place: String? = null,
+    /** Search aliases only: the place's names in other languages. */
+    @SerialName("place_alt")
+    val placeAlt: String? = null,
 )
 
 internal fun NetworkPhotoDto.toEntity() = NetworkPhoto(
@@ -34,5 +44,10 @@ internal fun NetworkPhotoDto.toEntity() = NetworkPhoto(
     folderId = folderId,
     trashedOn = trashedOn,
     thumbHash = ThumbHashBytes.fromBase64(thumbHash),
+    lat = lat,
+    lon = lon,
+    place = place,
+    placeFolded = listOfNotNull(place, placeAlt).takeIf { it.isNotEmpty() }
+        ?.joinToString(", ")?.foldForSearch(),
 )
 

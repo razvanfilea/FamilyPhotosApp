@@ -20,7 +20,7 @@ import net.theluckycoder.familyphotos.core.data.model.db.UploadQueueEntry
 
 @Database(
     entities = [LocalPhoto::class, NetworkPhoto::class, NetworkFolderEntity::class, LocalFolderToBackup::class, FavoriteNetworkPhoto::class, ServerState::class, UploadQueueEntry::class, SharedUploadFile::class],
-    version = 16,
+    version = 17,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -155,6 +155,19 @@ internal abstract class PhotosDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE network_photo ADD COLUMN lat REAL")
+                db.execSQL("ALTER TABLE network_photo ADD COLUMN lon REAL")
+                db.execSQL("ALTER TABLE network_photo ADD COLUMN place TEXT")
+                db.execSQL("ALTER TABLE network_photo ADD COLUMN placeFolded TEXT")
+
+                // Sync everything again to get the locations
+                db.execSQL("UPDATE server_state SET eventLogId = 0")
+                db.execSQL("UPDATE network_folder SET latestEventId = 0")
+            }
+        }
+
         fun getDatabase(context: Context): PhotosDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE?.let { return it }
@@ -168,7 +181,8 @@ internal abstract class PhotosDatabase : RoomDatabase() {
                     MIGRATION_13,
                     MIGRATION_14,
                     MIGRATION_15,
-                    MIGRATION_16
+                    MIGRATION_16,
+                    MIGRATION_17
                 ).addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)

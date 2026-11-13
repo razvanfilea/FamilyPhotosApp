@@ -37,7 +37,8 @@ private const val GROUP_BY_MONTH = """GROUP BY strftime('%Y-%m', datetime(timeCr
 private const val SEARCH_WHERE = """p.trashedOn IS NULL
     AND (:text IS NULL
         OR p.name GLOB :text
-        OR p.folderId IN (SELECT id FROM network_folder WHERE name GLOB :text))
+        OR p.folderId IN (SELECT id FROM network_folder WHERE name GLOB :text)
+        OR p.placeFolded GLOB :text)
     AND (:year IS NULL
         OR CAST(strftime('%Y', p.timeCreated, 'unixepoch', 'localtime') AS INTEGER) = :year
         OR p.name GLOB :yearText
