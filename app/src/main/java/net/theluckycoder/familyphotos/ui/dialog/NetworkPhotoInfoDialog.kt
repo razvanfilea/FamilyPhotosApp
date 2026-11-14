@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -271,6 +272,8 @@ private fun LocationInfoCard(exifData: ExifData, photo: NetworkPhoto) {
     }
 
     val ctx = LocalContext.current
+    val language = LocalConfiguration.current.locales[0].language
+    val place = remember(photo.place, language) { photo.place?.display(language) }
 
     Text(
         text = stringResource(R.string.photo_detail_title_location),
@@ -296,7 +299,7 @@ private fun LocationInfoCard(exifData: ExifData, photo: NetworkPhoto) {
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             supportingContent = {
                 Text(
-                    text = if (photo.place != null) {
+                    text = if (place != null) {
                         stringResource(R.string.photo_detail_open_maps_coordinates, latitude, longitude)
                     } else {
                         stringResource(R.string.photo_detail_open_maps)
@@ -313,7 +316,7 @@ private fun LocationInfoCard(exifData: ExifData, photo: NetworkPhoto) {
             }
         ) {
             Text(
-                text = photo.place ?: "%.4f, %.4f".format(latitude, longitude),
+                text = place ?: "%.4f, %.4f".format(latitude, longitude),
                 style = MaterialTheme.typography.bodyLarge
             )
         }

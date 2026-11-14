@@ -154,7 +154,7 @@ object NetworkModule {
             .build()
     }
 
-    private val json = Json {
+    internal val json = Json {
         ignoreUnknownKeys = true
     }
 

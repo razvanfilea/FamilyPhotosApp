@@ -3,7 +3,9 @@ package net.theluckycoder.familyphotos.core.data.local.db
 import android.net.Uri
 import androidx.core.net.toUri
 import androidx.room.TypeConverter
+import net.theluckycoder.familyphotos.core.data.di.NetworkModule
 import net.theluckycoder.familyphotos.core.data.model.PhotoType
+import net.theluckycoder.familyphotos.core.data.model.PlaceNames
 import net.theluckycoder.familyphotos.core.data.model.ThumbHashBytes
 
 internal class Converters {
@@ -24,4 +26,12 @@ internal class Converters {
 
     @TypeConverter
     fun bytesToThumbHash(value: ByteArray?): ThumbHashBytes? = value?.let(::ThumbHashBytes)
+
+    @TypeConverter
+    fun placeNamesToJson(value: PlaceNames?): String? =
+        value?.let { NetworkModule.json.encodeToString(PlaceNames.serializer(), it) }
+
+    @TypeConverter
+    fun jsonToPlaceNames(value: String?): PlaceNames? =
+        value?.let { NetworkModule.json.decodeFromString(PlaceNames.serializer(), it) }
 }

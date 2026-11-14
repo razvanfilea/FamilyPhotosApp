@@ -71,7 +71,7 @@ data class NetworkPhoto(
     val thumbHash: ThumbHashBytes? = null,
     val lat: Double? = null,
     val lon: Double? = null,
-    val place: String? = null,
+    val place: PlaceNames? = null,
     val placeFolded: String? = null,
 ) : Photo()
 
